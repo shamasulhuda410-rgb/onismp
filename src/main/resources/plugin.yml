@@ -1,0 +1,123 @@
+name: Oni-Smp
+version: '20.2.0'
+main: com.oni.masks.OniMasksPlugin
+api-version: '1.21'
+authors: [UTAIB, Phantomxdz]
+description: Oni SMP - Final Release
+
+commands:
+  trust:
+    description: Trust a player to share positive effects
+    usage: /trust <player>
+    permission: oni.trust
+
+  untrust:
+    description: Untrust a player
+    usage: /untrust <player>
+    permission: oni.trust
+
+  config:
+    description: Open configuration GUI
+    usage: /config
+    permission: oni.admin.config
+
+  event:
+    description: Toggle event mask mode
+    usage: /event <give|remove|transfer|delete|shadows> [args]
+
+  reroll:
+    description: Give a player a reroll item
+    usage: /reroll [player]
+    permission: oni.admin.reroll
+
+  plugininfo:
+    description: Display plugin information and easter egg
+    usage: /plugininfo
+    permission: oni.plugininfo
+
+  developer:
+    description: Reduce cooldowns
+    usage: /developer
+
+  withdraw:
+    description: Convert a tier into a tradeable item
+    usage: /withdraw
+    permission: oni.withdraw
+
+  sos:
+    description: Season of Sins commands
+    usage: /sos <give|remove> [args]
+    permission: oni.admin.sos
+
+  ability1:
+    description: Activate your mask's first ability
+    usage: /ability1
+
+  ability2:
+    description: Activate your mask's second ability
+    usage: /ability2
+
+  ability3:
+    description: Activate your sin's ability
+    usage: /ability3
+
+  shard:
+    description: Manage Sin Shards
+    usage: /shard <give|remove|withdraw> [args]
+    permission: oni.admin.shard
+
+  kamo:
+    description: Summon Kamo, the sixth Forbidden Shadow
+    usage: /kamo
+    permission: oni.forbidden.shadows
+
+permissions:
+  oni.trust:
+    description: Allow players to trust/untrust others
+    default: true
+
+  oni.admin.config:
+    description: Access to configuration GUI
+    default: op
+
+  oni.admin.event:
+    description: Control event mask activation
+    default: op
+
+  oni.admin.reroll:
+    description: Give reroll items
+    default: op
+
+  oni.plugininfo:
+    description: Access plugin info
+    default: true
+
+  oni.admin.sos:
+    description: Control Season of Sins
+    default: op
+
+  oni.withdraw:
+    description: Allow players to withdraw tier fragments
+    default: true
+
+  oni.admin.shard:
+    description: Control Sin Shards
+    default: op
+
+  oni.forbidden.shadows:
+    description: Summon Forbidden Shadows & Kamo
+    default: true
+
+  oni.*:
+    description: All Oni permissions
+    default: op
+    children:
+      oni.trust: true
+      oni.admin.config: true
+      oni.admin.event: true
+      oni.admin.reroll: true
+      oni.plugininfo: true
+      oni.admin.sos: true
+      oni.withdraw: true
+      oni.admin.shard: true
+      oni.forbidden.shadows: true
