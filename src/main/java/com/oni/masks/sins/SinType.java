@@ -9,14 +9,15 @@ import net.kyori.adventure.text.format.TextColor;
 @Getter
 @RequiredArgsConstructor
 public enum SinType {
-    
+
     PRIDE("Pride - The Fallen King", TextColor.fromHexString("#800080"), "👑", 15),
     WRATH("Wrath - The Infernal Storm", TextColor.fromHexString("#FF0000"), "🔥", 5),
     ENVY("Envy - The Green Hunger", TextColor.fromHexString("#00FF00"), "💚", 15),
     GREED("Greed - The Collector", TextColor.fromHexString("#FFD700"), "💰", 15),
     LUST("Lust - The Crimson Desire", TextColor.fromHexString("#FF69B4"), "💗", 15),
     GLUTTONY("Gluttony - The Endless Maw", TextColor.fromHexString("#8B4513"), "🍖", 15),
-    SLOTH("Sloth - The Still Abyss", TextColor.fromHexString("#708090"), "💤", 15);
+    SLOTH("Sloth - The Still Abyss", TextColor.fromHexString("#708090"), "💤", 15),
+    HUBRIS("Hubris - Ascension of a False God", TextColor.fromHexString("#FFD700"), "🌩️", 25);
     
     private final String displayName;
     private final TextColor color;
@@ -38,6 +39,7 @@ public enum SinType {
             case LUST -> "💗";
             case GLUTTONY -> "🍖";
             case SLOTH -> "💤";
+            case HUBRIS -> "🌩️";
         };
     }
     

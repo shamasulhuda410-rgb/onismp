@@ -18,12 +18,14 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ItemManager {
 
     private final OniMasksPlugin plugin = OniMasksPlugin.getInstance();
     private final NamespacedKey rerollItemKey = new NamespacedKey(this.plugin, "reroll_item");
     private final NamespacedKey sinShardKey = new NamespacedKey(this.plugin, "sin_shard");
+    private final NamespacedKey hubrisSinKey = new NamespacedKey(this.plugin, "hubris_sin");
 
     public ItemManager() {
         this.registerRecipes();
@@ -34,6 +36,7 @@ public class ItemManager {
             this.registerRerollItemRecipe();
         }
         this.registerSinShardRecipes();
+        this.registerHubrisSinRecipe();
     }
 
     // ============================================================
@@ -169,6 +172,106 @@ public class ItemManager {
         final String name = LegacyComponentSerializer.legacySection().serialize(meta.displayName());
         return name.contains("Forbidden Shadows") || name.contains("Primordial Flame");
     }
+
+    // ============================================================
+    //  HUBRIS SIN (8TH SIN)
+    // ============================================================
+    public ItemStack createHubrisSin() {
+        final ItemStack item = new ItemStack(Material.AMETHYST_SHARD);
+        final ItemMeta meta = Objects.requireNonNull(item.getItemMeta());
+
+        meta.displayName(
+                LegacyComponentSerializer.legacySection().deserialize("§x§f§f§d§7§0§0§l✦ Hubris - Ascension of a False God ✦")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        List<Component> lore = new ArrayList<>();
+
+        lore.add(
+                LegacyComponentSerializer.legacySection()
+                        .deserialize("§8§m-------------------------------------------")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§e§lThe eighth sin made manifest.")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7Crafted from the fusion of all seven sins.")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7When one becomes a god... pride consumes all.")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(Component.empty());
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§e§lPassive Effects:")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7• +5 Hearts (§6golden glow§7)")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7• Speed I")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(Component.empty());
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§c§lAbility (Right-Click with /ability 3):")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7Ascension of a False God")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7Become a gravitational anomaly.")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(
+                LegacyComponentSerializer.legacySection().deserialize("§7Cooldown: §e10 minutes")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        lore.add(Component.empty());
+
+        lore.add(
+                LegacyComponentSerializer.legacySection()
+                        .deserialize("§8§m-------------------------------------------")
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        meta.lore(lore);
+
+        meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+        meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+
+        meta.getPersistentDataContainer().set(this.hubrisSinKey, PersistentDataType.BOOLEAN, true);
+        meta.setCustomModelData(3001);
+
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public boolean isHubrisSin(final ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return false;
+        return item.getItemMeta().getPersistentDataContainer()
+                .has(this.hubrisSinKey, PersistentDataType.BOOLEAN);
+    }
 // ============================================================
 //  RECIPES
 // ============================================================
@@ -292,6 +395,19 @@ private void registerRerollItemRecipe() {
     recipe.setIngredient('G', Material.GOLD_BLOCK);
     recipe.setIngredient('E', Material.ENDER_EYE);
     recipe.setIngredient('D', Material.DIAMOND_BLOCK);
+
+    this.plugin.getServer().addRecipe(recipe);
+}
+
+private void registerHubrisSinRecipe() {
+    ShapedRecipe recipe = new ShapedRecipe(
+            new NamespacedKey(this.plugin, "hubris_sin_recipe"),
+            this.createHubrisSin()
+    );
+    recipe.shape("SNS", "NSN", "SNS");
+
+    recipe.setIngredient('S', Material.ECHO_SHARD);
+    recipe.setIngredient('N', Material.NETHERITE_INGOT);
 
     this.plugin.getServer().addRecipe(recipe);
 }

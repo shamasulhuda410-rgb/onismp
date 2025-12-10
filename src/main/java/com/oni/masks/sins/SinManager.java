@@ -23,6 +23,7 @@ public class SinManager {
             case LUST -> new LustSin(player);
             case GLUTTONY -> new GluttonySin(player);
             case SLOTH -> new SlothSin(player);
+            case HUBRIS -> new HubrisSin(player);
         };
     }
 
@@ -44,14 +45,15 @@ public class SinManager {
         playerData.setHasSinItem(true);
 
         // ============================================================
-        // ⭐ ADD +2 HEARTS (4 HP) — DOES NOT RESET/OVERWRITE MAX HP
+        // ⭐ ADD HEARTS — HUBRIS GETS +5, OTHERS GET +2
         // ============================================================
         var attr = player.getAttribute(Attribute.MAX_HEALTH);
         if (attr != null) {
             double currentMax = attr.getBaseValue();
-            double newMax = currentMax + 4.0; // +2 hearts
+            double heartsToAdd = sinType == SinType.HUBRIS ? 10.0 : 4.0; // 10 HP = 5 hearts for HUBRIS
+            double newMax = currentMax + heartsToAdd;
             attr.setBaseValue(newMax);
-            player.setHealth(newMax); // heal to new max
+            player.setHealth(newMax);
         }
 
         newSin.applyPassiveEffects();
@@ -74,13 +76,14 @@ public class SinManager {
             playerData.setHasSinItem(false);
 
             // ============================================================
-            // ⭐ REMOVE ONLY THE +2 HEARTS GIVEN BY THE SIN
+            // ⭐ REMOVE HEARTS — HUBRIS LOSES +5, OTHERS LOSE +2
             //    Never drop below default 20 HP (10 hearts)
             // ============================================================
             var attr = player.getAttribute(Attribute.MAX_HEALTH);
             if (attr != null) {
                 double currentMax = attr.getBaseValue();
-                double newMax = Math.max(20.0, currentMax - 4.0);
+                double heartsToRemove = playerData.getSinType() == SinType.HUBRIS ? 10.0 : 4.0;
+                double newMax = Math.max(20.0, currentMax - heartsToRemove);
                 attr.setBaseValue(newMax);
                 player.setHealth(Math.min(player.getHealth(), newMax));
             }
